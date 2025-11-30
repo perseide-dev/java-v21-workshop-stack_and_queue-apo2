@@ -1,62 +1,58 @@
 public class CustomerQueue {
+
     private CustomerNode front;
     private CustomerNode back;
-
-    //constructor
-
 
     public CustomerQueue() {
         this.front = null;
         this.back = null;
     }
 
-    public CustomerNode getFront() {
-        return front;
+    public boolean isEmpty() {
+        return front == null;
     }
 
-    public CustomerNode getBack() {
-        return back;
-    }
-
-    public void setFront(CustomerNode front) {
-        this.front = front;
-    }
-
-    public void setBack(CustomerNode back) {
-        this.back = back;
-    }
-
-    public boolean isEmpty(){
-      if(front == null){
-          return true;
-      }else{
-          return false;
-      }
-    }
-
-    public void addCustomer(Customer CustomerDta){
-        CustomerNode newNode  = new CustomerNode(CustomerDta);
-        if(isEmpty()){
-            front = newNode;
-            back = newNode;
-        }else{
+    public void enqueue(Customer customer) {
+        CustomerNode newNode = new CustomerNode(customer);
+        if (isEmpty()) {
+            front = back = newNode;
+        } else {
             back.setLink(newNode);
-            back =  newNode;
+            back = newNode;
         }
-
     }
 
-    public Customer removeCustomer(){
-        if(isEmpty()){
-            System.out.println("there are no customers in the queue");
+    public Customer dequeue() {
+        if (isEmpty()) {
+            System.out.println("Queue is empty.");
             return null;
-        }else{
-           Customer customer = front.getValue();
-           front = front.getLink();
-           if(front == null){
-               back = null;
-           }
-           return customer;
         }
+
+        Customer customer = front.getValue();
+        front = front.getLink();
+
+        if (front == null) {
+            back = null;
+        }
+
+        return customer;
+    }
+
+    public void show() {
+        CustomerNode current = front;
+        System.out.println("Current Queue (FIFO):");
+
+        while (current != null) {
+            Customer c = current.getValue();
+            System.out.println("Name: " + c.getName() +
+                    " | Document: " + c.getDni() +
+                    " | Process: " + c.getProcess());
+            current = current.getLink();
+        }
+    }
+
+    public void clear() {
+        front = null;
+        back = null;
     }
 }
