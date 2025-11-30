@@ -1,55 +1,63 @@
 public class CustomerStack {
-    private CustomerNode head;
+
     private CustomerNode top;
 
     public CustomerStack() {
-        this.head = null;
         this.top = null;
     }
 
-    public void setHead(CustomerNode head) {
-        this.head = head;
+    public boolean isEmpty() {
+        return top == null;
     }
 
-    public void setTop(CustomerNode top) {
-        this.top = top;
-    }
-
-    public CustomerNode getHead() {
-        return head;
-    }
-
-    public CustomerNode getTop() {
-        return top;
-    }
-
-    public void pushCustomer(Customer customer) {
+    public void push(Customer customer) {
         CustomerNode newNode = new CustomerNode(customer);
-        if(head == null){
-            head = newNode;
-        }else{
-            CustomerNode curr = head;
-            while(curr.getLink() != null){
-                curr = curr.getLink();
-            }
-            curr.setLink(newNode);
-            top = newNode;
+        newNode.setLink(top);
+        top = newNode;
+    }
+
+    public Customer pop() {
+        if (isEmpty()) {
+            System.out.println("Stack is empty.");
+            return null;
+        }
+
+        Customer customer = top.getValue();
+        top = top.getLink();
+        return customer;
+    }
+
+    public void show() {
+        CustomerNode current = top;
+        System.out.println("Attended Customers (LIFO Stack):");
+
+        while (current != null) {
+            Customer c = current.getValue();
+            System.out.println("Name: " + c.getName() +
+                    " | Document: " + c.getDni() +
+                    " | Process: " + c.getProcess());
+            current = current.getLink();
         }
     }
 
-    public void pop(){
-        if(head == null){
-            System.out.println("There are no customers in the queue.");
-        }else{
-            CustomerNode prev = head;
-            CustomerNode curr = head.getLink();
-
-            while( curr.getLink() == null){
-                prev = curr;
-                curr = curr.getLink();
-            }
-            prev.setLink(null);
-        }
+    public void clear() {
+        top = null;
     }
 
+    // Returns how many positions below the top the customer is.
+    public int searchByDni(int dni) {
+        int position = 0;
+        CustomerNode current = top;
+
+        while (current != null) {
+            if (current.getValue().getDni() == dni) {
+                return position;
+            }
+            current = current.getLink();
+            position++;
+        }
+
+        return -1;
+    }
 }
+
